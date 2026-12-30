@@ -9,7 +9,7 @@ import type {SanityClient} from 'sanity'
 // Side-effect import: registers window.nunjucksPrecompiled['index.njk']
 import './generated/templatePrecompiled.js'
 // @ts-expect-error - generated plain JS module
-import {buildTalentData} from './generated/talentData.mjs'
+import {buildTalentData, TALENT_URL} from './generated/talentData.mjs'
 
 const DEFAULTS = {
   heroImage: {
@@ -109,5 +109,5 @@ export function renderTalentPreviewHtml(raw: any, client: SanityClient): string 
     preview: true,
   })
   const html = env.render('talent.njk', data) as string
-  return html.replace('<head>', `<head>\n<base href="${LIVE_ORIGIN}talent/">`)
+  return html.replace('<head>', `<head>\n<base href="${TALENT_URL}">`)
 }

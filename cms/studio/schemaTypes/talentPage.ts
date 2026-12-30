@@ -8,7 +8,7 @@ const audienceFields = [
   defineField({name: 'linkText', title: 'Link text', type: 'string'}),
 ]
 
-// The Hamptons Talent landing page (hamptonsspotless.com/talent/). One document.
+// The Hamptons Talent landing page (hamptonstalent.com). One document.
 export default defineType({
   name: 'talentPage',
   title: 'Hamptons Talent page',
@@ -30,7 +30,7 @@ export default defineType({
       title: 'Show on the website',
       type: 'boolean',
       initialValue: false,
-      description: "Off: the page and the link to it from Hamptons Spotless stay hidden. On: both go live on the next publish.",
+      description: "Switch on once hamptonstalent.com is connected. Off: the site is not published or updated, and Hamptons Spotless does not link to it.",
       group: 'setup',
     }),
     defineField({

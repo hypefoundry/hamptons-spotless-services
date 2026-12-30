@@ -5,6 +5,7 @@ node_modules/
 
 # CMS build output & secrets
 cms/dist/
+cms/dist-talent/
 .env
 .env.*
 

@@ -176,26 +176,34 @@ Edits go live on **Publish** (via the webhook) — no code or deploys needed.
 
 ---
 
-## Hamptons Talent page
+## Hamptons Talent site
 
-Lives at `hamptonsspotless.com/talent/`, built from `cms/template/talent.njk` and the
-`talentPage` document. It is **hidden until "Show on the website" is switched on**;
-until then the build skips it and the Spotless footer has no link to it.
+A separate site at **hamptonstalent.com**, built from this repo and the same Sanity
+project: `cms/template/talent.njk` plus the `talentPage` document. The build writes it to
+`cms/dist-talent/`, next to the Spotless site in `cms/dist/`. It is only built once
+"Show on the website" is on in Sanity; the Spotless footer link appears at the same time.
 
-To add it to Sanity (once, needs access to the Sanity project):
+GitHub Pages allows one custom domain per repo, and this repo's is hamptonsspotless.com,
+so `cms/dist-talent/` has to be published from a second place. **Not set up yet.**
+
+### Add it to Sanity (once, needs access to the Sanity project)
 
 1. Create the page's content. This only creates the Talent document. If it already
    exists it is left alone, and no other document is touched:
    `SANITY_PROJECT_ID=bbackimq SANITY_WRITE_TOKEN=<token> node seed-talent.mjs`
    **Don't run `seed.mjs` for this.** It resets all the Spotless content to the original copy.
 2. Deploy the Studio (`cd cms/studio && npm run deploy`) so the page appears in the editor.
-3. Add `"talentPage"` to the publish webhook's filter (step 7 above), or publishing the
-   page won't rebuild the website.
+3. Add `"talentPage"` to the publish webhook's filter (step 7 above), so the Spotless
+   footer link updates. The Talent site needs its own publish webhook too.
 
-Before switching it on: pick the hero layout, set the form submit URL and the email address.
+### Before switching it on
 
-Preview locally, while it is still hidden:
-`node build.mjs --fixture --talent-preview`, then serve `cms/dist` and open `/talent/`.
+Pick the hero layout, set the form submit URL and the email address, and connect the
+domain first: switching it on also adds the link from Hamptons Spotless.
+
+### Preview locally while it is hidden
+
+`node build.mjs --fixture --talent-preview`, then serve `cms/dist-talent`.
 
 ---
 

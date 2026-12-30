@@ -16,7 +16,7 @@ import {dirname, join, resolve} from 'node:path'
 import nunjucks from 'nunjucks'
 import {createClient} from '@sanity/client'
 import imageUrlBuilder from '@sanity/image-url'
-import {buildTalentData} from './talent-data.mjs'
+import {buildTalentData, TALENT_URL} from './talent-data.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const repoRoot = resolve(__dirname, '..')
@@ -169,16 +169,28 @@ async function main() {
   rmSync(outDir, {recursive: true, force: true})
   mkdirSync(outDir, {recursive: true})
   writeFileSync(join(outDir, 'index.html'), html)
-  if (talentHtml) {
-    mkdirSync(join(outDir, 'talent'), {recursive: true})
-    writeFileSync(join(outDir, 'talent', 'index.html'), talentHtml)
-  }
-  cpSync(join(repoRoot, 'assets'), join(outDir, 'assets'), {recursive: true})
+  // The Talent images belong to its own site, not this one.
+  const talentAssets = join(repoRoot, 'assets', 'talent')
+  cpSync(join(repoRoot, 'assets'), join(outDir, 'assets'), {
+    recursive: true,
+    filter: (src) => src !== talentAssets,
+  })
   if (existsSync(join(repoRoot, 'CNAME'))) cpSync(join(repoRoot, 'CNAME'), join(outDir, 'CNAME'))
+
+  // Hamptons Talent is a separate site on its own domain, so it gets its own output folder.
+  const talentOut = `${outDir}-talent`
+  rmSync(talentOut, {recursive: true, force: true})
+  if (talentHtml) {
+    mkdirSync(join(talentOut, 'assets'), {recursive: true})
+    writeFileSync(join(talentOut, 'index.html'), talentHtml)
+    writeFileSync(join(talentOut, 'CNAME'), `${new URL(TALENT_URL).hostname}\n`)
+    cpSync(talentAssets, join(talentOut, 'assets', 'talent'), {recursive: true})
+    cpSync(join(repoRoot, 'assets', 'Canela-Light-Trial.otf'), join(talentOut, 'assets', 'Canela-Light-Trial.otf'))
+  }
 
   console.log(`✓ Built ${join(outDir, 'index.html')}`)
   console.log(`  services: ${data.services.length}  areas: ${data.areas.length}  testimonials: ${data.testimonials.length}`)
-  console.log(`  talent page: ${talentHtml ? 'built' : 'off'}`)
+  console.log(`  talent site: ${talentHtml ? `built in ${talentOut}` : 'off'}`)
 }
 
 main().catch((err) => {

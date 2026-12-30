@@ -7,7 +7,7 @@
 //
 // No Node or browser APIs in here: it has to run in both.
 
-export const TALENT_URL = 'https://hamptonsspotless.com/talent/'
+export const TALENT_URL = 'https://hamptonstalent.com/'
 
 const esc = (text) =>
   String(text ?? '')
@@ -53,15 +53,15 @@ const pad = (n) => String(n).padStart(2, '0')
 const HERO_STYLES = ['none', 'photo', 'split', 'people']
 const DEFAULT_IMAGES = {
   photo: {
-    src: '../assets/talent/hero-team.jpg',
+    src: 'assets/talent/hero-team.jpg',
     alt: 'A property manager, a maintenance technician and a housekeeper walking up the path of a shingled home',
   },
   split: {
-    src: '../assets/talent/hero-kitchen.jpg',
+    src: 'assets/talent/hero-kitchen.jpg',
     alt: 'A housekeeper wiping a kitchen counter while a maintenance technician adjusts a cabinet door',
   },
   break: {
-    src: '../assets/talent/team-porch.jpg',
+    src: 'assets/talent/team-porch.jpg',
     alt: 'Two maintenance technicians smiling beside a porch railing',
   },
 }
