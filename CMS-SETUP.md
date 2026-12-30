@@ -136,7 +136,7 @@ dispatch" ability (classic PAT with `repo` scope also works). Then in Sanity:
 sanity.io/manage → API → **Webhooks → Create webhook**
 - **URL:** `https://api.github.com/repos/hypefoundry/hamptons-spotless-services/dispatches`
 - **Trigger on:** Create, Update, Delete
-- **Filter:** `_type in ["siteSettings","service","serviceArea","testimonial"]`
+- **Filter:** `_type in ["siteSettings","service","serviceArea","testimonial","talentPage"]`
 - **HTTP method:** POST
 - **HTTP headers:**
   - `Authorization: Bearer <PAT>`
@@ -169,8 +169,33 @@ Logging in at **hamptonsspotless.sanity.studio** they'll see:
   These drive the areas list, the mobile marquee, and the structured data.
 - **Testimonials** — add / delete / reorder. Add a second one and the carousel
   controls (dots + arrows) appear automatically.
+- **Hamptons Talent page** (one document) — every word on the Talent landing page,
+  its hero layout, photos, and the switch that puts it on the website.
 
 Edits go live on **Publish** (via the webhook) — no code or deploys needed.
+
+---
+
+## Hamptons Talent page
+
+Lives at `hamptonsspotless.com/talent/`, built from `cms/template/talent.njk` and the
+`talentPage` document. It is **hidden until "Show on the website" is switched on**;
+until then the build skips it and the Spotless footer has no link to it.
+
+To add it to Sanity (once, needs access to the Sanity project):
+
+1. Create the page's content. This only creates the Talent document. If it already
+   exists it is left alone, and no other document is touched:
+   `SANITY_PROJECT_ID=bbackimq SANITY_WRITE_TOKEN=<token> node seed-talent.mjs`
+   **Don't run `seed.mjs` for this.** It resets all the Spotless content to the original copy.
+2. Deploy the Studio (`cd cms/studio && npm run deploy`) so the page appears in the editor.
+3. Add `"talentPage"` to the publish webhook's filter (step 7 above), or publishing the
+   page won't rebuild the website.
+
+Before switching it on: pick the hero layout, set the form submit URL and the email address.
+
+Preview locally, while it is still hidden:
+`node build.mjs --fixture --talent-preview`, then serve `cms/dist` and open `/talent/`.
 
 ---
 

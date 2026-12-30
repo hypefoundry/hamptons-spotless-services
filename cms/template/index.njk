@@ -1365,6 +1365,15 @@
     }
     .footer-social a:hover { opacity: 0.6; }
     .footer-social svg { width: 22px; height: 22px; display: block; }
+    .footer-sister {
+      margin-bottom: 32px;
+      font-family: var(--font);
+      font-size: 12px; font-weight: 400;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(13, 27, 42, 0.7);
+    }
+    .footer-sister a { color: var(--navy); font-weight: 500; text-underline-offset: 3px; transition: opacity 0.3s ease; }
+    .footer-sister a:hover { opacity: 0.6; }
     .footer-copy {
       font-family: var(--font);
       font-size: 12px; font-weight: 400;
@@ -1705,6 +1714,9 @@
       </svg>
     </a>
   </div>
+  {%- if showTalent %}
+  <p class="footer-sister">Hiring for your property? <a href="talent/">Hamptons Talent</a></p>
+  {%- endif %}
   <p class="footer-copy">{{ site.footerCopyright }}</p>
 </footer>
 

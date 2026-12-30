@@ -9,9 +9,9 @@ import {PreviewTool} from './src/PreviewTool'
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'bbackimq'
 const dataset = process.env.SANITY_STUDIO_DATASET || 'production'
 
-// siteSettings is a singleton — it should not be creatable or deletable as
+// siteSettings and talentPage are singletons — they should not be creatable or deletable as
 // multiple documents, so hide it from the global "Create new" menu.
-const singletonTypes = new Set(['siteSettings'])
+const singletonTypes = new Set(['siteSettings', 'talentPage'])
 
 export default defineConfig({
   name: 'default',

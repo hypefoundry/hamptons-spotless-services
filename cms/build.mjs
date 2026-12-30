@@ -3,6 +3,7 @@
 //   node build.mjs                 # fetch published content from Sanity
 //   node build.mjs --fixture       # render from seed/content.json (offline)
 //   node build.mjs --fixture=path  # render from a specific JSON fixture
+//   node build.mjs --fixture --talent-preview   # also render the Talent page while it is switched off
 //   node build.mjs --out=dir       # output directory (default: dist)
 //
 // Env (for the Sanity source):
@@ -15,6 +16,7 @@ import {dirname, join, resolve} from 'node:path'
 import nunjucks from 'nunjucks'
 import {createClient} from '@sanity/client'
 import imageUrlBuilder from '@sanity/image-url'
+import {buildTalentData} from './talent-data.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const repoRoot = resolve(__dirname, '..')
@@ -28,6 +30,7 @@ const getArg = (name) => {
   return eq === -1 ? true : hit.slice(eq + 1)
 }
 const fixtureArg = getArg('fixture')
+const talentPreview = Boolean(getArg('talent-preview'))
 const outDir = resolve(__dirname, typeof getArg('out') === 'string' ? getArg('out') : 'dist')
 
 // ── Image defaults (used when no image is set in Sanity) ────
@@ -42,7 +45,8 @@ const GROQ = `{
   "site": *[_type == "siteSettings"][0],
   "services": *[_type == "service"] | order(order asc){title, description, showInContactForm},
   "serviceAreas": *[_type == "serviceArea"] | order(order asc){name, region},
-  "testimonials": *[_type == "testimonial"] | order(order asc){quote, attribution}
+  "testimonials": *[_type == "testimonial"] | order(order asc){quote, attribution},
+  "talent": *[_type == "talentPage"][0]
 }`
 
 async function loadFromSanity() {
@@ -65,6 +69,7 @@ function loadFromFixture() {
     services: json.services || [],
     serviceAreas: json.serviceAreas || [],
     testimonials: json.testimonials || [],
+    talent: JSON.parse(readFileSync(join(__dirname, 'seed', 'talent.json'), 'utf8')),
   }
   return {raw, builder: null}
 }
@@ -138,21 +143,42 @@ async function main() {
   if (!data.areas.length) console.warn('⚠  No service areas found — the Areas section will be empty.')
 
   const env = nunjucks.configure(join(__dirname, 'template'), {autoescape: true, trimBlocks: false, lstripBlocks: false})
-  const html = env.render('index.njk', data)
+  // The Hamptons Talent page is only built once "Show on the website" is on in Sanity.
+  const talent = source.raw.talent
+  const showTalent = Boolean(talent && (talent.isLive || talentPreview))
+  const render = (name, values) => {
+    const out = env.render(name, values)
+    if (out.includes('{{') || out.includes('{%')) {
+      throw new Error(`${name}: rendered output still contains unresolved template tokens ({{ or {%).`)
+    }
+    return out
+  }
 
-  if (html.includes('{{') || html.includes('{%')) {
-    throw new Error('Rendered output still contains unresolved template tokens ({{ or {%).')
+  const html = render('index.njk', {...data, showTalent})
+  let talentHtml = null
+  if (showTalent) {
+    if (!talent.formAction) console.warn('⚠  Hamptons Talent: no form submit URL set, so the live page shows the phone number only.')
+    const imageUrl = (img) => source.builder.image(img).width(2200).auto('format').url()
+    talentHtml = render('talent.njk', buildTalentData(talent, {
+      imageUrl: source.builder ? imageUrl : undefined,
+      preview: talentPreview,
+    }))
   }
 
   // Assemble the output directory: index.html + assets + CNAME.
   rmSync(outDir, {recursive: true, force: true})
   mkdirSync(outDir, {recursive: true})
   writeFileSync(join(outDir, 'index.html'), html)
+  if (talentHtml) {
+    mkdirSync(join(outDir, 'talent'), {recursive: true})
+    writeFileSync(join(outDir, 'talent', 'index.html'), talentHtml)
+  }
   cpSync(join(repoRoot, 'assets'), join(outDir, 'assets'), {recursive: true})
   if (existsSync(join(repoRoot, 'CNAME'))) cpSync(join(repoRoot, 'CNAME'), join(outDir, 'CNAME'))
 
   console.log(`✓ Built ${join(outDir, 'index.html')}`)
   console.log(`  services: ${data.services.length}  areas: ${data.areas.length}  testimonials: ${data.testimonials.length}`)
+  console.log(`  talent page: ${talentHtml ? 'built' : 'off'}`)
 }
 
 main().catch((err) => {

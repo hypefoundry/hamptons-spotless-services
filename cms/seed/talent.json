@@ -1,0 +1,137 @@
+{
+  "isLive": false,
+  "phoneDisplay": "(631) 388-1263",
+  "phoneTel": "+16313881263",
+  "heroStyle": "none",
+  "heroLabel": "Hamptons Talent",
+  "heroHeading": "Property Recruitment|by People Who Understand Property",
+  "heroText": "Specialist permanent recruitment for private estates, luxury residences, property and facilities management companies, and property service providers across the Hamptons and Long Island. From the team behind Hamptons Spotless.",
+  "heroHiringButton": "I’m hiring",
+  "heroCandidateButton": "I’m looking for a role",
+  "employers": {
+    "label": "For Employers",
+    "heading": "The Right People.|The Right Experience.",
+    "paragraphs": [
+      "Finding exceptional talent starts with understanding your business, your property and your expectations.",
+      "At Hamptons Talent, we source, screen and carefully select experienced professionals with the skills, industry knowledge and personal attributes to complement your team. We introduce only candidates who meet your requirements, saving you valuable time and giving you confidence in every hiring decision.",
+      "From private estates and luxury residences to commercial property and specialist service providers, we connect you with long-term talent."
+    ],
+    "points": [
+      "Specialist permanent recruitment",
+      "Nine sectors, from private estates to skilled trades",
+      "Residential and commercial property expertise",
+      "Targeted sourcing and comprehensive candidate screening",
+      "Discreet, personalized recruitment services"
+    ],
+    "linkText": "Hire talent: brief us on your requirements"
+  },
+  "candidates": {
+    "label": "For Candidates",
+    "heading": "Find Your Next|Opportunity.|Build Your Future.",
+    "paragraphs": [
+      "Your experience deserves the right opportunity.",
+      "At Hamptons Talent, we take the time to understand your skills, experience and career aspirations, connecting you with employers who value what you bring to their team.",
+      "From prestigious private estates and luxury residences to commercial property, facilities management and specialist trades, we match talented professionals with permanent opportunities across the Hamptons and Long Island."
+    ],
+    "points": [
+      "Permanent employment opportunities",
+      "Direct employment with our clients",
+      "Residential and commercial property sectors",
+      "Opportunities aligned with your skills and career goals",
+      "Personalized and confidential recruitment support"
+    ],
+    "linkText": "Register your interest"
+  },
+  "sectorsLabel": "Our Recruitment Specialties",
+  "sectorsHeading": "Specialist Talent Across|Nine Property Sectors",
+  "sectorsIntro": "We recruit experienced professionals across the residential and commercial property industry, connecting employers with exceptional permanent talent throughout the Hamptons and Long Island.",
+  "sectors": [
+    {
+      "title": "Property Management",
+      "description": "Residential and commercial property managers, assistant property managers, portfolio managers and property coordinators."
+    },
+    {
+      "title": "Private Estate & Household Staffing",
+      "description": "Estate managers, house managers, household managers, estate caretakers, housemen, private chefs, domestic couples, butlers, chauffeurs, personal assistants and private household staff."
+    },
+    {
+      "title": "Facilities Management",
+      "description": "Facilities managers, building managers, building superintendents, facilities coordinators and site supervisors."
+    },
+    {
+      "title": "Property Maintenance & Building Services",
+      "description": "Maintenance managers, maintenance supervisors, maintenance technicians and general property maintenance professionals."
+    },
+    {
+      "title": "Housekeeping & Cleaning Services",
+      "description": "Executive housekeepers, head housekeepers, private housekeepers, live-in and live-out housekeepers, laundresses, cleaning supervisors and housekeeping managers."
+    },
+    {
+      "title": "Landscaping & Grounds Management",
+      "description": "Landscape managers, groundskeepers, estate gardeners, horticultural specialists and landscaping supervisors."
+    },
+    {
+      "title": "Skilled Trades & Technical Services",
+      "description": "Electricians, plumbers, HVAC technicians, carpenters and specialist trade professionals."
+    },
+    {
+      "title": "Pool & Outdoor Property Services",
+      "description": "Pool service managers, pool technicians, irrigation specialists and exterior property maintenance professionals."
+    },
+    {
+      "title": "Property Operations & Administration",
+      "description": "Operations managers, office managers, service coordinators, schedulers, administrative professionals and client service representatives."
+    }
+  ],
+  "permanentLabel": "Permanent Placements",
+  "permanentHeading": "Exceptional Talent.|Long-Term Success.",
+  "permanentParagraphs": [
+    "At Hamptons Talent, we specialize exclusively in permanent recruitment. Every candidate we place is employed directly by our client and becomes an integral member of their team.",
+    "Across all nine property sectors, we focus on building lasting employment relationships that deliver continuity, stability, and long-term value for employers and candidates alike."
+  ],
+  "permanentLine": "Permanent recruitment. Direct employment. Lasting relationships.",
+  "talkHeading": "Let’s Talk",
+  "talkText": "Whether you are looking to hire exceptional talent or explore your next career opportunity, we would love to hear from you.",
+  "talkButton": "Speak with our recruitment team",
+  "clientsLabel": "Who We Work With",
+  "clientsHeading": "Specialist Recruitment Across the Property Industry",
+  "clientsParagraphs": [
+    "From prestigious private estates and luxury residences to commercial properties and specialist service providers, Hamptons Talent connects employers with exceptional permanent talent across the Hamptons and Long Island.",
+    "Whether you are a private homeowner seeking trusted household staff or a business looking to strengthen your workforce, we understand the importance of finding the right people to manage, maintain and care for exceptional properties."
+  ],
+  "clientsListIntro": "We specialize in recruitment for:",
+  "clients": [
+    "Private Estates & Household Staffing",
+    "Residential & Commercial Property Management",
+    "Facilities Management",
+    "Property Maintenance & Building Services",
+    "Skilled Trades & Technical Services",
+    "Landscaping & Grounds Management",
+    "Property & Estate Service Providers"
+  ],
+  "processLabel": "How It Works",
+  "processHeading": "From Brief|to Placement",
+  "processIntro": "A personalized recruitment process designed to connect you with the right talent, efficiently and professionally.",
+  "steps": [
+    {
+      "title": "Understanding Your Requirements",
+      "description": "We take the time to understand your property, business, team culture and recruitment requirements. Together, we establish the skills, experience and personal attributes essential to a successful placement."
+    },
+    {
+      "title": "Sourcing & Selection",
+      "description": "Through targeted sourcing, professional networks and comprehensive candidate screening, we identify and assess suitable professionals. We present a carefully selected shortlist of candidates aligned with your specific requirements."
+    },
+    {
+      "title": "Interview & Placement",
+      "description": "We coordinate interviews, facilitate feedback, conduct reference checks and support the offer and acceptance process. Your successful candidate joins your team directly as a permanent employee."
+    }
+  ],
+  "processLine": "A seamless recruitment experience, built on quality, discretion and lasting relationships.",
+  "contactLabel": "Get in Touch",
+  "sentHeading": "Thank You",
+  "sentHiring": "We have your enquiry. We’ll be in touch to talk through the role.",
+  "sentCandidate": "We have your details. We’ll be in touch about roles that fit.",
+  "footerCopyright": "© 2026 Hamptons Talent",
+  "seoTitle": "Hamptons Talent | Property & Estate Recruitment",
+  "seoDescription": "Specialist permanent recruitment for private estates, property and facilities management companies, and property service providers across the Hamptons and Long Island."
+}

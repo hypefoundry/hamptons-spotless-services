@@ -15,6 +15,15 @@ export const structure: StructureResolver = (S) =>
             .documentId('siteSettings')
             .title('Site Settings'),
         ),
+      S.listItem()
+        .title('Hamptons Talent page')
+        .id('talentPage')
+        .child(
+          S.document()
+            .schemaType('talentPage')
+            .documentId('talentPage')
+            .title('Hamptons Talent page'),
+        ),
       S.divider(),
       S.listItem()
         .title('Services')

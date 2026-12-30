@@ -8,6 +8,8 @@ import imageUrlBuilder from '@sanity/image-url'
 import type {SanityClient} from 'sanity'
 // Side-effect import: registers window.nunjucksPrecompiled['index.njk']
 import './generated/templatePrecompiled.js'
+// @ts-expect-error - generated plain JS module
+import {buildTalentData} from './generated/talentData.mjs'
 
 const DEFAULTS = {
   heroImage: {
@@ -90,7 +92,7 @@ function buildData(raw: any, client: SanityClient) {
 
 export function renderPreviewHtml(raw: any, client: SanityClient): string {
   const data = buildData(raw, client)
-  let html = env.render('index.njk', data) as string
+  let html = env.render('index.njk', {...data, showTalent: Boolean(raw?.talent?.isLive)}) as string
   // Resolve relative assets from the live site, and force fade-in content
   // visible (its reveal is normally driven by a scroll observer).
   const injected =
@@ -98,4 +100,14 @@ export function renderPreviewHtml(raw: any, client: SanityClient): string {
     '<style>.fade-in{opacity:1 !important;transform:none !important}</style>'
   html = html.replace('<head>', `<head>\n${injected}`)
   return html
+}
+
+export function renderTalentPreviewHtml(raw: any, client: SanityClient): string {
+  if (!raw?.talent) throw new Error('No Hamptons Talent page yet. Open it under Content and publish it first.')
+  const data = buildTalentData(raw.talent, {
+    imageUrl: (img: any) => imageUrlBuilder(client).image(img).width(2200).auto('format').url(),
+    preview: true,
+  })
+  const html = env.render('talent.njk', data) as string
+  return html.replace('<head>', `<head>\n<base href="${LIVE_ORIGIN}talent/">`)
 }
