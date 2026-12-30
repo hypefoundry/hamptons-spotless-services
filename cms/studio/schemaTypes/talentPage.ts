@@ -71,7 +71,7 @@ export default defineType({
           {title: 'Words only', value: 'none'},
           {title: 'Photo under the words', value: 'photo'},
           {title: 'Photo beside the words', value: 'split'},
-          {title: 'Row of six people', value: 'people'},
+          {title: 'Portraits', value: 'people'},
         ],
       },
       initialValue: 'none',

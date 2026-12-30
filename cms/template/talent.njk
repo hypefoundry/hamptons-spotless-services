@@ -320,13 +320,12 @@
       [data-hero="split"] .hero .keep-4 { white-space: normal; }
     }
 
-    /* Hero 4, the people: six portraits in one unbroken row, each with the kind of work under it */
+    /* Hero 4, portraits: six in one unbroken row */
     [data-hero="people"] .hero { padding-bottom: 64px; }
     [data-hero="people"] .hero-people { display: block; }
     .hero-people { background: linear-gradient(to bottom, var(--ht-color-bg-surface-lead) 50%, var(--ht-color-bg-surface) 0); }
     .hero-people ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .hero-people img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--ht-color-bg-placeholder); }
-    .hero-people span { display: block; padding: 16px 4px 0; text-align: center; background: var(--ht-color-bg-surface); }
 
     /* The photo between two sections straddles the join */
     .photo-band { padding-inline: var(--side); }
@@ -354,8 +353,6 @@
       .hero-split img { aspect-ratio: 4 / 3; }
       .hero-people ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .hero-people img { aspect-ratio: 1; }
-      .hero-people span { padding-block: 12px; font-size: 11px; letter-spacing: 0.08em; }
-      .hero-people li:nth-child(n+4) span { padding-bottom: 0; }
     }
 
     /* ── Employers and candidates ───────────────────────── */
@@ -717,9 +714,9 @@
     <div class="hero-split"><img src="{{ t.heroImage.src }}" width="1344" height="756" alt="{{ t.heroImage.alt }}"></div>
     {%- elif t.heroStyle == "people" -%}
     <div class="hero-people">
-      <ul class="t-small t-small--strong">
+      <ul>
         {%- for role in ["Management", "Estates", "Grounds", "Housekeeping", "Maintenance", "Trades"] %}
-        <li><img src="assets/talent/people/{{ role | lower }}.jpg" alt="" width="400" height="400"><span>{{ role }}</span></li>
+        <li><img src="assets/talent/people/{{ role | lower }}.jpg" alt="" width="400" height="400"></li>
         {%- endfor %}
       </ul>
     </div>
