@@ -185,13 +185,12 @@
     .nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
     .nav__menu { display: none; }
     @media (max-width: 1099px) { .nav__links { gap: 20px; } }
-    @media (max-width: 1023px) { .nav__sister { display: none; } } /* no room beside the logo on tablets; the footer has the link */
 
-    @media (max-width: 767px) {
+    @media (max-width: 1023px) {
       .nav { height: 64px; padding-inline: 20px; }
       .nav__links { display: none; }
       .nav__toggle { display: flex; }
-      /* Mobile menu: a full-screen panel that slides down from behind the nav bar,
+      /* Phone and tablet menu: a full-screen panel that slides down from behind the nav bar,
          links set at the bottom and arriving one after another (same layout and motion as Hamptons Spotless) */
       .nav { z-index: 110; transition: background 0.4s ease; }
       .nav__menu {
@@ -224,13 +223,14 @@
       /* While the menu is open: the page holds still and the nav bar takes the panel's colour */
       html.nav-open, html.nav-open body { overflow: hidden; }
       /* The bar is pinned over the panel while it is open; the page keeps the bar's 64px so nothing shifts */
-      html.nav-open .nav { position: fixed; top: 0; left: 0; right: 0; }
+      html.nav-open .nav { position: fixed; top: 0; left: 0; right: 0; padding-inline: calc(20px + var(--frame)); }
       html.nav-open .page { padding-top: 64px; }
       html.nav-open .nav { background: var(--ht-color-bg-fill-primary); transition: background 0.3s ease; }
       html.nav-open .nav__mark-on-fill { opacity: 1; }
       html.nav-open .nav__toggle span { background: var(--ht-color-icon-on-fill-primary); }
     }
-    @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+    @media (min-width: 768px) and (max-width: 1023px) { .nav__menu { padding-inline: calc(20px + var(--frame)); } } /* links line up with the logo */
+    @media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
       .nav, .nav__menu, .nav__menu-links a, .nav__menu-contact, .nav__toggle span, .nav__mark-on-fill { transition: none !important; }
     }
 
@@ -675,7 +675,7 @@
       <img class="nav__mark-on-fill" src="assets/talent/ht-brandmark-cream.svg" alt="" width="41" height="32">
     </a>
     <div class="nav__links nav__links--right t-label">
-      <a class="nav__sister" href="https://hamptonsspotless.com">Hamptons Spotless</a>
+      <a href="https://hamptonsspotless.com">Hamptons Spotless</a>
       <a href="#contact">Contact</a>
       <a href="tel:{{ t.phoneTel }}">{{ t.phoneDisplay }}</a>
     </div>
