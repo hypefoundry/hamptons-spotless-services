@@ -163,6 +163,7 @@
     }
     .nav__links { display: flex; gap: 32px; flex: 1 1 0; }
     .nav__links--right { justify-content: flex-end; }
+    .nav__links a { white-space: nowrap; }
     .nav__links a:hover, .footer__nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
     .nav__mark img { width: 41.4px; height: 32px; }
     .nav__mark { position: relative; display: block; }
@@ -183,7 +184,8 @@
     .nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
     .nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
     .nav__menu { display: none; }
-    @media (max-width: 999px) { .nav__links { gap: 20px; } }
+    @media (max-width: 1099px) { .nav__links { gap: 20px; } }
+    @media (max-width: 1023px) { .nav__sister { display: none; } } /* no room beside the logo on tablets; the footer has the link */
 
     @media (max-width: 767px) {
       .nav { height: 64px; padding-inline: 20px; }
@@ -673,6 +675,7 @@
       <img class="nav__mark-on-fill" src="assets/talent/ht-brandmark-cream.svg" alt="" width="41" height="32">
     </a>
     <div class="nav__links nav__links--right t-label">
+      <a class="nav__sister" href="https://hamptonsspotless.com">Hamptons Spotless</a>
       <a href="#contact">Contact</a>
       <a href="tel:{{ t.phoneTel }}">{{ t.phoneDisplay }}</a>
     </div>
@@ -688,6 +691,7 @@
       <a href="#contact">Contact</a>
     </div>
     <div class="nav__menu-contact t-input">
+      <a href="https://hamptonsspotless.com">Hamptons Spotless</a>
       <a href="tel:{{ t.phoneTel }}">{{ t.phoneDisplay }}</a>
     </div>
   </nav>
