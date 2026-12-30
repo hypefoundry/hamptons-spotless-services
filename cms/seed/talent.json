@@ -4,7 +4,7 @@
   "phoneTel": "+16313881263",
   "heroStyle": "none",
   "heroLabel": "Hamptons Talent",
-  "heroHeading": "Property Recruitment|by People Who Understand Property",
+  "heroHeading": "Property Recruitment|by People Who|Understand Property",
   "heroText": "Specialist permanent recruitment for private estates, luxury residences, property and facilities management companies, and property service providers across the Hamptons and Long Island. From the team behind Hamptons Spotless.",
   "heroHiringButton": "I’m hiring",
   "heroCandidateButton": "I’m looking for a role",
@@ -27,7 +27,7 @@
   },
   "candidates": {
     "label": "For Candidates",
-    "heading": "Find Your Next|Opportunity.|Build Your Future.",
+    "heading": "Find Your Next Opportunity.|Build Your Future.",
     "paragraphs": [
       "Your experience deserves the right opportunity.",
       "At Hamptons Talent, we take the time to understand your skills, experience and career aspirations, connecting you with employers who value what you bring to their team.",

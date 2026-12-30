@@ -78,7 +78,7 @@
 
       /* Spacing scale: 4 8 12 16 20 24 32 40 48 64 100 */
       --frame: 20px;
-      --side: max(100px, calc((100% - 1064px) / 2));
+      --side: max(64px, calc((100% - 1360px) / 2)); /* 64px lines the content up with the side by side hero */
       --section: 100px;
       --head-gap: 64px;
 
@@ -129,7 +129,8 @@
       text-transform: uppercase;
     }
     .t-display { font-size: clamp(35px, 3.82vw, 55px); }
-    .t-heading { font-size: clamp(32px, 2.78vw, 40px); }
+    .t-heading { font-size: 32px; }
+    @media (min-width: 1200px) { .t-heading { font-size: clamp(30px, 2.5vw, 40px); } }
     .t-body { font-size: 15px; line-height: 24px; color: var(--ht-color-text-body); }
     .t-label { font-size: 14px; line-height: 21px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ht-color-text-body); }
     .t-title { font-size: 14px; line-height: 21px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -292,6 +293,10 @@
 
     /* Hero 1, words only: the gold fills most of the first screen and the words sit in the middle of it */
     [data-hero="none"] .hero { justify-content: center; min-height: min(100svh - 92px, 760px); }
+    @media (min-width: 768px) {
+      [data-hero="none"] h1.t-display { font-size: clamp(44px, 4.6vw, 68px); } /* a step larger, on three lines */
+          }
+    @media (min-width: 1000px) { [data-hero="photo"] h1 br.m3, [data-hero="people"] h1 br.m3 { display: none; } } /* these two set the headline on two lines */
 
     /* Hero 2, photo under the words: it straddles the join between the gold and the cream */
     [data-hero="photo"] .hero { padding-bottom: 0; }
@@ -303,15 +308,14 @@
 
     /* Hero 3, photo beside the words */
     [data-hero="split"] .hero-split { display: block; }
-    .hero-split img { width: 100%; height: 100%; object-fit: cover; background: var(--ht-color-bg-placeholder); }
+    .hero-split img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 50%; background: var(--ht-color-bg-placeholder); }
     @media (min-width: 1200px) {
       [data-hero="split"] .hero-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(100svh - 92px, 760px); }
       [data-hero="split"] .hero { align-items: flex-start; justify-content: center; text-align: left; padding: 64px; }
       .hero-split { position: relative; min-width: 0; }
       .hero-split img { position: absolute; inset: 0; }
-      [data-hero="split"] .hero__sub { max-width: 540px; }
-      [data-hero="split"] .hero h1 br.d { display: none; }
-      [data-hero="split"] .hero h1 br.m { display: inline; }
+      [data-hero="split"] .hero__sub { margin-top: 22px; max-width: 540px; } /* 22px looks equal to the gap above the headline */
+      [data-hero="split"] h1.t-display { font-size: clamp(36px, 3.05vw, 52px); } /* three lines in half the width */
       [data-hero="split"] .hero .button { width: 240px; }
       [data-hero="split"] .hero .keep-4 { white-space: normal; }
     }
@@ -357,8 +361,8 @@
     /* ── Employers and candidates ───────────────────────── */
     .audiences { display: flex; }
     .audience { flex: 1 1 0; display: flex; flex-direction: column; min-width: 0; }
-    .audience:first-child { padding-right: 64px; }
-    .audience + .audience { padding-left: 64px; border-left: 1px solid var(--ht-color-border); }
+    .audience:first-child { padding-right: 48px; }
+    .audience + .audience { padding-left: 48px; border-left: 1px solid var(--ht-color-border); }
     .audience h2 { margin-top: 24px; }
     .prose { display: flex; flex-direction: column; gap: 16px; }
     .audience > .prose { margin-top: 24px; padding-bottom: 32px; border-bottom: 1px solid var(--ht-color-border); }
@@ -368,10 +372,6 @@
     .audience .arrow-link { margin-top: 32px; }
     @media (min-width: 1000px) { .audience .prose { flex-grow: 1; } } /* keeps the two lists level when one side's copy is shorter */
 
-    @media (max-width: 1199px) {
-      .audience:first-child { padding-right: 48px; }
-      .audience + .audience { padding-left: 48px; }
-    }
     @media (max-width: 999px) {
       .audiences { flex-direction: column; }
       .audience:first-child { padding-right: 0; padding-bottom: var(--section); }
@@ -398,13 +398,14 @@
     }
 
     /* ── Who we work with: words on the left, the list on the right ── */
-    .clients { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 100px; }
+    .clients { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 64px; }
     .clients h2 { margin-top: 24px; }
     .clients .prose { margin-top: 24px; }
     .clients__list li { padding-block: 16px; border-top: 1px solid var(--ht-color-border); }
     .clients__list li:last-child { border-bottom: 1px solid var(--ht-color-border); }
     .clients__list > p { margin-bottom: 24px; }
-    @media (max-width: 1199px) { .clients { column-gap: 64px; } }
+    @media (min-width: 1000px) and (max-width: 1199px) { .clients h2 { max-width: 12.1em; } } /* keeps the headline from pinching in */
+    @media (min-width: 1200px) { .clients { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } .clients .prose { max-width: 600px; } } /* room for the headline on two lines */
     @media (max-width: 999px) { .clients { grid-template-columns: minmax(0, 1fr); row-gap: 40px; } }
     @media (max-width: 767px) {
       .clients h2 { margin-top: 20px; }
@@ -414,7 +415,10 @@
 
     /* ── Permanent placements ───────────────────────────── */
     .head > .prose { margin-top: 16px; }
-    .head__line { margin-top: 32px; }
+    .head__line { display: flex; gap: 16px; margin-top: 32px; }
+    .head__line > span { display: flex; align-items: flex-start; gap: 16px; white-space: nowrap; }
+    @media (min-width: 768px) { .head__line > :first-child .star { display: none; } } /* stars sit between the phrases */
+    @media (max-width: 767px) { .head__line { flex-direction: column; gap: 12px; } .head__line > span { gap: 12px; } } /* one phrase a line, each with its star */
     .talk { display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: 64px; padding-top: 64px; border-top: 1px solid var(--ht-color-border); }
     .talk .t-body { margin-top: 16px; max-width: 500px; }
     .talk .button { width: auto; min-width: 260px; padding-inline: 32px; margin-top: 32px; }
@@ -710,7 +714,7 @@
       <div class="photo-band__frame"><img src="{{ t.heroImage.src }}" width="2128" height="1197" alt="{{ t.heroImage.alt }}"></div>
     </div>
     {%- elif t.heroStyle == "split" -%}
-    <div class="hero-split"><img src="{{ t.heroImage.src }}" width="1300" height="1197" alt="{{ t.heroImage.alt }}"></div>
+    <div class="hero-split"><img src="{{ t.heroImage.src }}" width="1344" height="756" alt="{{ t.heroImage.alt }}"></div>
     {%- elif t.heroStyle == "people" -%}
     <div class="hero-people">
       <ul class="t-small t-small--strong">
@@ -791,7 +795,7 @@
           <p class="t-body">{{ p | safe }}</p>
           {%- endfor %}
         </div>
-        <p class="t-title head__line">{{ t.permanentLine | safe }}</p>
+        <p class="t-title head__line">{% for p in t.permanentLine %}<span><svg class="star" aria-hidden="true"><use href="#star"/></svg>{{ p | safe }}</span>{% if not loop.last %} {% endif %}{% endfor %}</p>
       </div>
       <div class="talk">
         <h2 class="t-heading">{{ t.talkHeading | safe }}</h2>

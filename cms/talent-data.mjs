@@ -34,14 +34,15 @@ const intro = (value) => {
 }
 
 // Headlines: "|" is a line break. After a full stop it applies on every screen,
-// anywhere else on wider screens only. Small joining words stay with the next word.
+// anywhere else on wider screens only (a second one is skipped in the two-line heroes). Small joining words stay with the next word.
 const heading = (value) => {
   const parts = esc(value).split('|').map((p) => p.trim()).filter(Boolean)
   return parts
     .map((part, i) => {
       const line = part.replace(/(^|\s)(to|by|of|in|a|an|and|the)\s+/gi, '$1$2&nbsp;')
       if (i === parts.length - 1) return line
-      return line + (/[.!?]$/.test(part) ? ' <br>' : ' <br class="d">')
+      if (/[.!?]$/.test(part)) return line + ' <br>'
+      return line + (i > 0 ? ' <br class="d m3">' : ' <br class="d">')
     })
     .join('')
 }
@@ -56,8 +57,8 @@ const DEFAULT_IMAGES = {
     alt: 'A property manager, a maintenance technician and a housekeeper walking up the path of a shingled home',
   },
   split: {
-    src: 'assets/talent/hero-kitchen.jpg',
-    alt: 'A housekeeper wiping a kitchen counter while a maintenance technician adjusts a cabinet door',
+    src: 'assets/talent/hero-housekeeper.jpg',
+    alt: 'A housekeeper smiling in a bright kitchen, cloth in hand',
   },
   break: {
     src: 'assets/talent/team-porch.jpg',
@@ -132,7 +133,7 @@ export function buildTalentData(raw, {imageUrl, preview = false} = {}) {
       permanentLabel: d.permanentLabel,
       permanentHeading: heading(d.permanentHeading),
       permanentParagraphs: list(d.permanentParagraphs).map(intro),
-      permanentLine: text(d.permanentLine),
+      permanentLine: esc(d.permanentLine).split(/\.\s*/).filter(Boolean), // one star before each phrase
       talkHeading: heading(d.talkHeading),
       talkText: intro(d.talkText),
       talkButton: d.talkButton,

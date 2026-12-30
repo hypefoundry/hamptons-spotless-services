@@ -193,6 +193,7 @@ export default defineType({
       name: 'permanentLine',
       title: 'Closing line',
       type: 'string',
+      description: 'Short phrases, each ending in a full stop. The page shows stars in place of the full stops.',
       group: 'permanent',
     }),
     defineField({
