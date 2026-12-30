@@ -34,16 +34,15 @@ const intro = (value) => {
   return `${words.join(' ')} <span class="keep-4">${tail.slice(0, 3).join(' ')}&nbsp;${tail[3]}</span>`
 }
 
-// Headlines: "|" is a line break. After a full stop it applies on every screen,
-// anywhere else on wider screens only (a second one is skipped in the two-line heroes). Small joining words stay with the next word.
+// Headlines: "|" is a line break. In the hero the second one is skipped where the
+// headline sits on two lines. Small joining words stay with the next word.
 const heading = (value) => {
   const parts = esc(value).split('|').map((p) => p.trim()).filter(Boolean)
   return parts
     .map((part, i) => {
       const line = part.replace(/(^|\s)(to|by|of|in|a|an|and|the)\s+/gi, '$1$2&nbsp;')
       if (i === parts.length - 1) return line
-      if (/[.!?]$/.test(part)) return line + ' <br>'
-      return line + (i > 0 ? ' <br class="d m3">' : ' <br class="d">')
+      return line + (i > 0 ? ' <br class="m3">' : ' <br>')
     })
     .join('')
 }
