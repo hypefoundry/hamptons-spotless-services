@@ -145,6 +145,7 @@
       .t-display, .t-heading { font-size: min(28px, 6.66vw); }
       h1.t-display { font-size: min(32px, 7.15vw); }
       .nav__menu-links.t-display { font-size: min(32px, 8.53vw); }
+      h1 br, h2 br { display: none; } /* no forced breaks on phones: headlines wrap naturally */
       .t-label { font-size: 12px; line-height: 18px; }
     }
 
@@ -397,7 +398,7 @@
     .clients__list li { padding-block: 16px; border-top: 1px solid var(--ht-color-border); }
     .clients__list li:last-child { border-bottom: 1px solid var(--ht-color-border); }
     .clients__list > p { margin-bottom: 24px; }
-    @media (max-width: 560px), (min-width: 1000px) and (max-width: 1199px) { .clients h2 { max-width: 12.1em; } } /* keeps the headline from pinching in */
+    @media (min-width: 1000px) and (max-width: 1199px) { .clients h2 { max-width: 12.1em; } } /* keeps the headline from pinching in */
     @media (min-width: 1200px) { .clients { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } .clients .prose { max-width: 600px; } } /* room for the headline on two lines */
     @media (max-width: 999px) { .clients { grid-template-columns: minmax(0, 1fr); row-gap: 40px; } }
     @media (max-width: 767px) {
@@ -410,8 +411,11 @@
     .head > .prose { margin-top: 16px; }
     .head__line { display: flex; gap: 16px; margin-top: 32px; }
     .head__line > span { display: flex; align-items: flex-start; gap: 16px; white-space: nowrap; }
-    @media (min-width: 768px) { .head__line > :first-child .star { display: none; } } /* stars sit between the phrases */
-    @media (max-width: 767px) { .head__line { flex-direction: column; gap: 12px; } .head__line > span { gap: 12px; } } /* one phrase a line, each with its star */
+    .head__line > :first-child .star { display: none; } /* stars sit between the phrases */
+    @media (max-width: 767px) { /* stacked and centred, a star between each */
+      .head__line, .head__line > span { flex-direction: column; align-items: center; gap: 8px; }
+      .head__line .star { margin-top: 0; }
+    }
     .talk { display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: 64px; padding-top: 64px; border-top: 1px solid var(--ht-color-border); }
     .talk .t-body { margin-top: 16px; max-width: 500px; }
     .talk .button { width: auto; min-width: 260px; padding-inline: 32px; margin-top: 32px; }

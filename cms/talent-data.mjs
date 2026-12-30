@@ -138,7 +138,7 @@ export function buildTalentData(raw, {imageUrl, preview = false} = {}) {
       talkButton: d.talkButton,
 
       clientsLabel: d.clientsLabel,
-      clientsHeading: tieTail(esc(d.clientsHeading)), // one flowing headline: only its last two words are tied
+      clientsHeading: heading(d.clientsHeading),
       clientsParagraphs: list(d.clientsParagraphs).map(text),
       clientsListIntro: d.clientsListIntro,
       clients: list(d.clients),
