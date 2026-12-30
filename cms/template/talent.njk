@@ -626,10 +626,7 @@
     .intro .hero > :nth-child(3) { animation-delay: calc(var(--t-words) + 0.22s); }
     .intro .hero > :nth-child(4) { animation-delay: calc(var(--t-words) + 0.34s); }
     .intro .hero-photo img, .intro .hero-split img { animation: intro-settle 1.1s var(--ease-out) var(--t-art) both; }
-    .intro .hero-people li { animation: intro-fade 0.7s ease-out calc(var(--t-art) + var(--n) * 0.08s) both; }
-    .intro .hero-people li:nth-child(1) { --n: 0; } .intro .hero-people li:nth-child(2) { --n: 1; }
-    .intro .hero-people li:nth-child(3) { --n: 2; } .intro .hero-people li:nth-child(4) { --n: 3; }
-    .intro .hero-people li:nth-child(5) { --n: 4; } .intro .hero-people li:nth-child(6) { --n: 5; }
+    .intro .hero-people ul { animation: intro-fade 0.9s ease-out var(--t-art) both; } /* all six together */
 
     /* ── Footer ─────────────────────────────────────────── */
     .footer {
