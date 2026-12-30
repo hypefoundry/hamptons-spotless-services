@@ -213,13 +213,22 @@
       .nav__menu.is-open .nav__menu-links a:nth-child(2) { transition-delay: 0.2s; }
       .nav__menu.is-open .nav__menu-links a:nth-child(3) { transition-delay: 0.25s; }
       .nav__menu.is-open .nav__menu-links a:nth-child(4) { transition-delay: 0.3s; }
+      /* The sister company: a row of its own, full width, with the arrow that marks a link */
+      .nav__menu-sister {
+        display: flex; align-items: center; justify-content: space-between; padding-block: 20px;
+        border-top: 1px solid var(--ht-color-border-on-fill-primary);
+        color: var(--ht-color-text-on-fill-primary);
+        opacity: 0; transition: opacity 0.35s ease;
+      }
+      .nav__menu-sister svg { flex: none; width: 14px; height: 14px; }
+      .nav__menu.is-open .nav__menu-sister { opacity: 1; transition-delay: 0.35s; }
       .nav__menu-contact {
         display: flex; flex-direction: column; gap: 6px; padding-top: 24px;
         border-top: 1px solid var(--ht-color-border-on-fill-primary);
         color: var(--ht-color-text-on-fill-primary-muted);
         opacity: 0; transition: opacity 0.35s ease;
       }
-      .nav__menu.is-open .nav__menu-contact { opacity: 1; transition-delay: 0.35s; }
+      .nav__menu.is-open .nav__menu-contact { opacity: 1; transition-delay: 0.4s; }
       /* While the menu is open: the page holds still and the nav bar takes the panel's colour */
       html.nav-open, html.nav-open body { overflow: hidden; }
       /* The bar is pinned over the panel while it is open; the page keeps the bar's 64px so nothing shifts */
@@ -231,7 +240,7 @@
     }
     @media (min-width: 768px) and (max-width: 1023px) { .nav__menu { padding-inline: calc(20px + var(--frame)); } } /* links line up with the logo */
     @media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
-      .nav, .nav__menu, .nav__menu-links a, .nav__menu-contact, .nav__toggle span, .nav__mark-on-fill { transition: none !important; }
+      .nav, .nav__menu, .nav__menu-links a, .nav__menu-sister, .nav__menu-contact, .nav__toggle span, .nav__mark-on-fill { transition: none !important; }
     }
 
     /* ── Sections ───────────────────────────────────────── */
@@ -690,8 +699,8 @@
       <a href="#sectors">Sectors</a>
       <a href="#contact">Contact</a>
     </div>
+    <a class="nav__menu-sister t-title" href="https://hamptonsspotless.com">Hamptons Spotless<svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
     <div class="nav__menu-contact t-input">
-      <a href="https://hamptonsspotless.com">Hamptons Spotless</a>
       <a href="tel:{{ t.phoneTel }}">{{ t.phoneDisplay }}</a>
     </div>
   </nav>
