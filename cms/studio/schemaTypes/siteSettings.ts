@@ -6,6 +6,7 @@ export default defineType({
   type: 'document',
   groups: [
     {name: 'business', title: 'Business & Contact'},
+    {name: 'announcement', title: 'Announcement bar'},
     {name: 'hero', title: 'Hero'},
     {name: 'services', title: 'Services (section header)'},
     {name: 'areas', title: 'Service Areas (section header)'},
@@ -58,6 +59,50 @@ export default defineType({
       title: 'Facebook URL',
       type: 'url',
       group: 'business',
+    }),
+
+    // ── Announcement bar ────────────────────────────────
+    defineField({
+      name: 'announcementOn',
+      title: 'Show the announcement bar',
+      type: 'boolean',
+      description: 'A slim bar at the very top of the Hamptons Spotless site. Switch on once hamptonstalent.com is live.',
+      group: 'announcement',
+    }),
+    defineField({
+      name: 'announcementText',
+      title: 'Message',
+      type: 'string',
+      placeholder: 'Introducing Hamptons Talent',
+      description: 'Shown on every screen. Left empty, the bar uses "Introducing Hamptons Talent: Specialist recruitment across the property industry".',
+      validation: (rule) => rule.max(30).warning('Keep it to 30 characters or fewer, or it will be cut short on phones.'),
+      group: 'announcement',
+    }),
+    defineField({
+      name: 'announcementDetail',
+      title: 'Extra detail (computers only)',
+      type: 'string',
+      placeholder: 'Specialist recruitment across the property industry',
+      description: 'Added after your message on wide screens. Only used when you have written your own message above.',
+      validation: (rule) => rule.max(55).warning('Keep it to 55 characters or fewer so it fits on one line.'),
+      group: 'announcement',
+    }),
+    defineField({
+      name: 'announcementLinkText',
+      title: 'Link text',
+      type: 'string',
+      placeholder: 'Visit the site',
+      description: 'Phones show an arrow instead. Left empty: "Visit the site".',
+      validation: (rule) => rule.max(20).warning('Keep it to 20 characters or fewer.'),
+      group: 'announcement',
+    }),
+    defineField({
+      name: 'announcementLink',
+      title: 'Link address',
+      type: 'url',
+      placeholder: 'https://hamptonstalent.com/',
+      description: 'Where the bar goes when clicked. Left empty: https://hamptonstalent.com/',
+      group: 'announcement',
     }),
 
     // ── Hero ────────────────────────────────────────────

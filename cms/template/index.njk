@@ -67,6 +67,8 @@
       --text-primary: var(--navy);
       --text-light: var(--cream);
       --text-muted: var(--silver);
+      --bg-announcement: var(--stone);
+      --text-on-announcement: var(--navy);
       --border: rgba(13, 27, 42, 0.12);
       --border-light: rgba(226, 225, 222, 0.2);
 
@@ -1394,11 +1396,44 @@
       outline: 2px solid var(--stone);
       outline-offset: 3px;
     }
+    /* ════════════════════════════════════
+       ANNOUNCEMENT BAR (on/off and wording: Site Settings in Sanity)
+       It scrolls away with the page; the navigation then sticks to the top as usual.
+    ════════════════════════════════════ */
+    .bar {
+      position: relative; z-index: 106; /* stays visible above the open phone menu */
+      display: flex; align-items: center; justify-content: center; gap: 24px;
+      height: 44px; margin: 0 -20px; padding: 0 20px;
+      background: var(--bg-announcement); color: var(--text-on-announcement);
+      font-size: 12px; font-weight: 400; line-height: 16px;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; white-space: nowrap;
+    }
+    .bar-text { overflow: hidden; text-overflow: ellipsis; }
+    .bar-link { display: inline-flex; flex: none; align-items: center; gap: 8px; font-weight: 500; transition: opacity 0.3s ease; }
+    .bar-link span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .bar-link svg { width: 10px; height: 10px; display: block; }
+    .bar:hover .bar-link { opacity: 0.65; }
+    .bar:focus-visible { outline: 2px solid var(--text-on-announcement); outline-offset: -4px; }
+    .bar ~ .nav { position: sticky; margin: 0 -20px -72px; } /* takes no room, so the hero sits where it always did */
+    @media (max-width: 1023px) { .bar-detail { display: none; } }
+    @media (max-width: 767px) {
+      .bar { gap: 8px; margin: 0; }
+      .bar-link span { display: none; }
+      .bar ~ .nav { margin: 0 0 -72px; }
+    }
   </style>
 </head>
 <body>
 
 <a href="#main" class="skip-link">Skip to content</a>
+{%- if site.announcementOn %}
+{%- set barDetail = site.announcementDetail if site.announcementText else "Specialist recruitment across the property industry" %}
+<a class="bar" href="{{ site.announcementLink or 'https://hamptonstalent.com/' }}">
+  <span class="bar-text">{{ site.announcementText or "Introducing Hamptons Talent" }}{% if barDetail %}<span class="bar-detail">: {{ barDetail }}</span>{% endif %}</span>
+  <span class="bar-link"><span>{{ site.announcementLinkText or "Visit the site" }}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M3.5 2H10V8.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+</a>
+{%- endif %}
 
 <!-- ════════════════════════════════════════════
      NAVIGATION

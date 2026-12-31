@@ -161,7 +161,7 @@ Logging in at **hamptonsspotless.sanity.studio** they'll see **Hamptons Spotless
 **Hamptons Talent**. Inside **Hamptons Spotless**:
 
 - **Site Settings** (one document) — all page copy, grouped by section: Business
-  & Contact, Hero, Services header, Areas header, About, Testimonials, Contact,
+  & Contact, Announcement bar (off by default), Hero, Services header, Areas header, About, Testimonials, Contact,
   Footer, SEO & Social.
 - **Services** — add / delete / reorder. Each has a title, description, display
   order, and a "show as a contact-form option" toggle. These drive the Services
