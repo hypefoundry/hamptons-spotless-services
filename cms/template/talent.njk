@@ -611,8 +611,7 @@
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --t-fold: 0.45s;   /* the hero starts to fold down */
       --t-words: 1.15s;  /* the hero's words start */
-      --t-art: 1.6s;     /* the pictures start */
-      --t-faces: 0.85s;  /* the portraits start: fully in before the hero has opened to the bottom of the gold */
+      --t-art: 0.85s;    /* the pictures start: fully in before the hero has opened to the bottom of the gold */
     }
     .intro .nav__mark { animation: intro-pop 0.9s var(--ease-out) 0.1s both; }
     .intro .nav__links, .intro .nav__toggle { animation: intro-fade 0.9s ease-out 0.1s both; }
@@ -626,9 +625,10 @@
     .intro .hero > :nth-child(2) { animation-delay: calc(var(--t-words) + 0.1s); }
     .intro .hero > :nth-child(3) { animation-delay: calc(var(--t-words) + 0.22s); }
     .intro .hero > :nth-child(4) { animation-delay: calc(var(--t-words) + 0.34s); }
-    .intro .hero-photo img, .intro .hero-split img { animation: intro-settle 1.1s var(--ease-out) var(--t-art) both; }
+    .intro .hero-photo .photo-band__frame { background: var(--ht-color-bg-surface-lead); } /* solid while the photo fades, so no edge shows through */
+    .intro .hero-photo img, .intro .hero-split img { animation: intro-settle 0.9s var(--ease-out) var(--t-art) both; }
     .intro .hero-people { background: var(--ht-color-bg-surface-lead); } /* solid while they fade, so no edge shows through */
-    .intro .hero-people ul { animation: intro-fade 0.6s ease-out var(--t-faces) both; } /* all six together */
+    .intro .hero-people ul { animation: intro-fade 0.6s ease-out var(--t-art) both; } /* all six together */
 
     /* ── Footer ─────────────────────────────────────────── */
     .footer {
@@ -720,7 +720,7 @@
     </section>
     {% if t.heroStyle == "photo" -%}
     <div class="hero-photo photo-band">
-      <div class="photo-band__frame"><img src="{{ t.heroImage.src }}" width="2128" height="1197" alt="{{ t.heroImage.alt }}"></div>
+      <div class="photo-band__frame"><img src="{{ t.heroImage.src }}" width="1600" height="901" alt="{{ t.heroImage.alt }}"{% if t.heroImage.position %} style="object-position: {{ t.heroImage.position }}"{% endif %}></div>
     </div>
     {%- elif t.heroStyle == "split" -%}
     <div class="hero-split"><img src="{{ t.heroImage.src }}" width="1344" height="756" alt="{{ t.heroImage.alt }}"></div>
@@ -836,7 +836,7 @@
       </div>
     </section>
     <div class="photo-band photo-band--break">
-      <div class="photo-band__frame"><img width="1344" height="756" loading="lazy" src="{{ t.breakImage.src }}" alt="{{ t.breakImage.alt }}"></div>
+      <div class="photo-band__frame"><img src="{{ t.breakImage.src }}" width="1600" height="900" loading="lazy" alt="{{ t.breakImage.alt }}"{% if t.breakImage.position %} style="object-position: {{ t.breakImage.position }}"{% endif %}></div>
     </div>
 
     <!-- How it works -->

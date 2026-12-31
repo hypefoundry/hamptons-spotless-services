@@ -74,7 +74,7 @@ export default defineType({
           {title: 'Portraits', value: 'people'},
         ],
       },
-      initialValue: 'none',
+      initialValue: 'photo',
       group: 'hero',
     }),
     defineField({
