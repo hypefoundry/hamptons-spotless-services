@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-hero="{{ t.heroStyle }}">
+<html lang="en" data-hero="photo">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -297,43 +297,15 @@
     .hero h1 { margin-top: 32px; }
     .hero__sub { margin-top: 20px; max-width: 800px; font-size: 18px; line-height: 26px; } /* the hero subheadline: body style, one step larger */
     .hero__paths { display: flex; gap: 12px; margin-top: 40px; }
-    .hero-photo, .hero-split, .hero-people { display: none; }
 
-    /* Hero 1, words only: the gold fills most of the first screen and the words sit in the middle of it */
-    [data-hero="none"] .hero { justify-content: center; min-height: min(100svh - 92px, 760px); }
-    @media (min-width: 768px) {
-      [data-hero="none"] h1.t-display { font-size: clamp(44px, 4.6vw, 68px); } /* a step larger, on three lines */
-          }
-    @media (min-width: 1000px) { [data-hero="photo"] h1 br.m3, [data-hero="people"] h1 br.m3 { display: none; } } /* these two set the headline on two lines */
+    @media (min-width: 1000px) { [data-hero="photo"] h1 br.m3 { display: none; } } /* the headline sets on two lines */
 
-    /* Hero 2, photo under the words: it straddles the join between the gold and the cream */
+    /* The photo under the words straddles the join between the gold and the cream */
     [data-hero="photo"] .hero { padding-bottom: 0; }
-    [data-hero="photo"] .hero-photo { display: block; }
     .hero-photo {
       padding: 64px var(--side) 0;
       background: linear-gradient(to bottom, var(--ht-color-bg-surface-lead) calc(64px + (100% - 64px) / 2), var(--ht-color-bg-surface) 0);
     }
-
-    /* Hero 3, photo beside the words */
-    [data-hero="split"] .hero-split { display: block; }
-    .hero-split img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 50%; background: var(--ht-color-bg-placeholder); }
-    @media (min-width: 1200px) {
-      [data-hero="split"] .hero-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(100svh - 92px, 760px); }
-      [data-hero="split"] .hero { align-items: flex-start; justify-content: center; text-align: left; padding: 64px; }
-      .hero-split { position: relative; min-width: 0; }
-      .hero-split img { position: absolute; inset: 0; }
-      [data-hero="split"] .hero__sub { margin-top: 22px; max-width: 540px; } /* 22px looks equal to the gap above the headline */
-      [data-hero="split"] h1.t-display { font-size: clamp(36px, 3.05vw, 52px); } /* three lines in half the width */
-      [data-hero="split"] .hero .button { width: 240px; }
-      [data-hero="split"] .hero .keep-4 { white-space: normal; }
-    }
-
-    /* Hero 4, portraits: six in one unbroken row */
-    [data-hero="people"] .hero { padding-bottom: 64px; }
-    [data-hero="people"] .hero-people { display: block; }
-    .hero-people { background: linear-gradient(to bottom, var(--ht-color-bg-surface-lead) 50%, var(--ht-color-bg-surface) 0); }
-    .hero-people ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    .hero-people img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--ht-color-bg-placeholder); }
 
     /* The photo between two sections straddles the join */
     .photo-band { padding-inline: var(--side); }
@@ -345,22 +317,17 @@
 
     @media (max-width: 1199px) {
       .hero { padding-block: 64px; }
-      .hero-split img { aspect-ratio: 16 / 9; height: auto; }
     }
     @media (max-width: 767px) {
       .hero { padding: 48px 20px; }
-      [data-hero="none"] .hero { min-height: 0; padding-block: 64px; }
       /* The three gaps in the text block are set to look equal (about 28px letter edge to letter edge), so the CSS values differ */
       .hero h1 { margin-top: 21px; }
       /* 1px each side makes up for the letter-spacing after the last letter of a line */
       .hero__sub { margin: 13px -1px 0; font-size: 16px; line-height: 24px; }
       .hero__paths { flex-direction: column; align-self: stretch; margin-top: 22px; }
-      [data-hero="photo"] .hero, [data-hero="people"] .hero { padding-bottom: 48px; }
+      [data-hero="photo"] .hero { padding-bottom: 48px; }
       .photo-band, .hero-photo { padding: 0; background: none; }
       .photo-band img { height: auto; height: round(75cqw, 1px); aspect-ratio: 4 / 3; }
-      .hero-split img { aspect-ratio: 4 / 3; }
-      .hero-people ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .hero-people img { aspect-ratio: 1; }
     }
 
     /* ── Employers and candidates ───────────────────────── */
@@ -626,9 +593,7 @@
     .intro .hero > :nth-child(3) { animation-delay: calc(var(--t-words) + 0.22s); }
     .intro .hero > :nth-child(4) { animation-delay: calc(var(--t-words) + 0.34s); }
     .intro .hero-photo .photo-band__frame { background: var(--ht-color-bg-surface-lead); } /* solid while the photo fades, so no edge shows through */
-    .intro .hero-photo img, .intro .hero-split img { animation: intro-settle 0.9s var(--ease-out) var(--t-art) both; }
-    .intro .hero-people { background: var(--ht-color-bg-surface-lead); } /* solid while they fade, so no edge shows through */
-    .intro .hero-people ul { animation: intro-fade 0.6s ease-out var(--t-art) both; } /* all six together */
+    .intro .hero-photo img { animation: intro-settle 0.9s var(--ease-out) var(--t-art) both; }
 
     /* ── Footer ─────────────────────────────────────────── */
     .footer {
@@ -718,21 +683,9 @@
         <a class="button button--secondary t-link" href="#contact" data-enquiry="candidate">{{ t.heroCandidateButton }}</a>
       </div>
     </section>
-    {% if t.heroStyle == "photo" -%}
     <div class="hero-photo photo-band">
       <div class="photo-band__frame"><img src="{{ t.heroImage.src }}" width="1600" height="901" alt="{{ t.heroImage.alt }}"{% if t.heroImage.position %} style="object-position: {{ t.heroImage.position }}"{% endif %}></div>
     </div>
-    {%- elif t.heroStyle == "split" -%}
-    <div class="hero-split"><img src="{{ t.heroImage.src }}" width="1344" height="756" alt="{{ t.heroImage.alt }}"></div>
-    {%- elif t.heroStyle == "people" -%}
-    <div class="hero-people">
-      <ul>
-        {%- for role in ["Management", "Estates", "Grounds", "Housekeeping", "Maintenance", "Trades"] %}
-        <li><img src="assets/talent/people/{{ role | lower }}.jpg" alt="" width="400" height="400"></li>
-        {%- endfor %}
-      </ul>
-    </div>
-    {%- endif %}
     </div>
     </div></div>
 

@@ -1,52 +1,41 @@
-import type {StructureResolver} from 'sanity/structure'
+import type {StructureBuilder, StructureResolver} from 'sanity/structure'
 
-// Custom desk layout: a single "Site Settings" editor (no list),
-// plus orderable lists for the collection types the client manages.
+// The two websites sit side by side at the top level. Everything for Hamptons
+// Spotless is inside its own group; Hamptons Talent is a single page.
+const singleton = (S: StructureBuilder, type: string, title: string) =>
+  S.listItem()
+    .title(title)
+    .id(type)
+    .child(S.document().schemaType(type).documentId(type).title(title))
+
+const orderedList = (S: StructureBuilder, type: string, title: string) =>
+  S.listItem()
+    .title(title)
+    .id(type)
+    .schemaType(type)
+    .child(
+      S.documentTypeList(type)
+        .title(title)
+        .defaultOrdering([{field: 'order', direction: 'asc'}]),
+    )
+
 export const structure: StructureResolver = (S) =>
   S.list()
-    .title('Content')
+    .title('Websites')
     .items([
       S.listItem()
-        .title('Site Settings')
-        .id('siteSettings')
+        .title('Hamptons Spotless')
+        .id('hamptonsSpotless')
         .child(
-          S.document()
-            .schemaType('siteSettings')
-            .documentId('siteSettings')
-            .title('Site Settings'),
+          S.list()
+            .title('Hamptons Spotless')
+            .items([
+              singleton(S, 'siteSettings', 'Site Settings'),
+              S.divider(),
+              orderedList(S, 'service', 'Services'),
+              orderedList(S, 'serviceArea', 'Service Areas'),
+              orderedList(S, 'testimonial', 'Testimonials'),
+            ]),
         ),
-      S.listItem()
-        .title('Hamptons Talent page')
-        .id('talentPage')
-        .child(
-          S.document()
-            .schemaType('talentPage')
-            .documentId('talentPage')
-            .title('Hamptons Talent page'),
-        ),
-      S.divider(),
-      S.listItem()
-        .title('Services')
-        .schemaType('service')
-        .child(
-          S.documentTypeList('service')
-            .title('Services')
-            .defaultOrdering([{field: 'order', direction: 'asc'}]),
-        ),
-      S.listItem()
-        .title('Service Areas')
-        .schemaType('serviceArea')
-        .child(
-          S.documentTypeList('serviceArea')
-            .title('Service Areas')
-            .defaultOrdering([{field: 'order', direction: 'asc'}]),
-        ),
-      S.listItem()
-        .title('Testimonials')
-        .schemaType('testimonial')
-        .child(
-          S.documentTypeList('testimonial')
-            .title('Testimonials')
-            .defaultOrdering([{field: 'order', direction: 'asc'}]),
-        ),
+      singleton(S, 'talentPage', 'Hamptons Talent'),
     ])

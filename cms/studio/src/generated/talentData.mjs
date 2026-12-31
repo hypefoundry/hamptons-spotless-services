@@ -50,16 +50,11 @@ const heading = (value) => {
 const list = (value) => (Array.isArray(value) ? value.filter(Boolean) : [])
 const pad = (n) => String(n).padStart(2, '0')
 
-const HERO_STYLES = ['none', 'photo', 'split', 'people']
 const DEFAULT_IMAGES = {
-  photo: {
+  hero: {
     src: 'assets/talent/hero-walk.jpg',
     alt: 'A woman with a tablet and a man in a tool belt talking as they walk up a garden path',
     position: '100% 50%', // both people stay in the narrower phone crop
-  },
-  split: {
-    src: 'assets/talent/hero-housekeeper.jpg',
-    alt: 'A housekeeper smiling in a bright kitchen, cloth in hand',
   },
   break: {
     src: 'assets/talent/shingle-house.jpg',
@@ -78,7 +73,6 @@ export function buildTalentData(raw, {imageUrl, preview = false} = {}) {
   const d = raw || {}
   const image = (img, fallback) =>
     img && img.asset && imageUrl ? {src: imageUrl(img), alt: img.alt || fallback.alt} : {...fallback}
-  const heroStyle = HERO_STYLES.includes(d.heroStyle) ? d.heroStyle : 'photo'
 
   const audience = (a) => ({
     label: a?.label,
@@ -116,13 +110,12 @@ export function buildTalentData(raw, {imageUrl, preview = false} = {}) {
       phoneTel: d.phoneTel,
       email: d.email,
 
-      heroStyle,
       heroLabel: d.heroLabel,
       heroHeading: heading(d.heroHeading),
       heroText: intro(d.heroText),
       heroHiringButton: d.heroHiringButton,
       heroCandidateButton: d.heroCandidateButton,
-      heroImage: image(d.heroImage, DEFAULT_IMAGES[heroStyle] || DEFAULT_IMAGES.photo),
+      heroImage: image(d.heroImage, DEFAULT_IMAGES.hero),
 
       employers: audience(d.employers),
       candidates: audience(d.candidates),

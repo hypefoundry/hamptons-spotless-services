@@ -11,7 +11,7 @@ const audienceFields = [
 // The Hamptons Talent landing page (hamptonstalent.com). One document.
 export default defineType({
   name: 'talentPage',
-  title: 'Hamptons Talent page',
+  title: 'Hamptons Talent',
   type: 'document',
   groups: [
     {name: 'setup', title: 'Status & Contact details', default: true},
@@ -62,22 +62,6 @@ export default defineType({
       group: 'setup',
     }),
     defineField({
-      name: 'heroStyle',
-      title: 'Hero layout',
-      type: 'string',
-      options: {
-        layout: 'radio',
-        list: [
-          {title: 'Words only', value: 'none'},
-          {title: 'Photo under the words', value: 'photo'},
-          {title: 'Photo beside the words', value: 'split'},
-          {title: 'Portraits', value: 'people'},
-        ],
-      },
-      initialValue: 'photo',
-      group: 'hero',
-    }),
-    defineField({
       name: 'heroLabel',
       title: 'Overline label',
       type: 'string',
@@ -115,7 +99,7 @@ export default defineType({
       type: 'image',
       options: {hotspot: true},
       fields: [defineField({name: 'alt', title: 'Alt text', type: 'string'})],
-      description: "Only used by the two photo layouts. Left empty, the original photo is used.",
+      description: "Left empty, the original photo is used.",
       group: 'hero',
     }),
     defineField({
@@ -347,6 +331,6 @@ export default defineType({
   ],
   preview: {
     select: {isLive: 'isLive'},
-    prepare: ({isLive}) => ({title: 'Hamptons Talent page', subtitle: isLive ? 'On the website' : 'Hidden'}),
+    prepare: ({isLive}) => ({title: 'Hamptons Talent', subtitle: isLive ? 'On the website' : 'Hidden'}),
   },
 })

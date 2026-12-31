@@ -157,7 +157,8 @@ step 6, the current live site is untouched.
 
 ## What the client can edit
 
-Logging in at **hamptonsspotless.sanity.studio** they'll see:
+Logging in at **hamptonsspotless.sanity.studio** they'll see **Hamptons Spotless** and
+**Hamptons Talent**. Inside **Hamptons Spotless**:
 
 - **Site Settings** (one document) — all page copy, grouped by section: Business
   & Contact, Hero, Services header, Areas header, About, Testimonials, Contact,
@@ -169,8 +170,9 @@ Logging in at **hamptonsspotless.sanity.studio** they'll see:
   These drive the areas list, the mobile marquee, and the structured data.
 - **Testimonials** — add / delete / reorder. Add a second one and the carousel
   controls (dots + arrows) appear automatically.
-- **Hamptons Talent page** (one document) — every word on the Talent landing page,
-  its hero layout, photos, and the switch that puts it on the website.
+
+**Hamptons Talent** (one document) — every word on the Talent landing page,
+  its photos, and the switch that puts it on the website.
 
 Edits go live on **Publish** (via the webhook) — no code or deploys needed.
 
